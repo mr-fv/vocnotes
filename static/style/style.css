@@ -713,6 +713,10 @@ aside {
     content: ']';
 }
 
+#lyricsText span.text {
+    white-space: pre-line;
+}
+
 #btnLyrics.open {
     border-color: var(--mint);
 }

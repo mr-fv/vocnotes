@@ -1,4 +1,6 @@
-class SettingsManager {
+import { CURRENT_VERSION } from './config.js';
+
+export class SettingsManager {
 	constructor(key = 'app_settings') {
 		this.storageKey = key;
 		this.defaults = {
@@ -8,7 +10,7 @@ class SettingsManager {
 			lyrAutoscroll: true,
 			lyrSize: 14,
 			lyrWidth: 320,
-            indNote: true,
+			indNote: true,
 			indCharts: true,
 			indHz: true,
 			indDb: true,
@@ -49,7 +51,6 @@ class SettingsManager {
 		}
 	}
 
-
 	set(field, value) {
 		if (!(field in this.defaults)) {
 			console.warn(`field "${field}" not defined in the default settings.`);
@@ -57,7 +58,6 @@ class SettingsManager {
 		this.state[field] = value;
 		this.save();
 	}
-
 
 	get(field) { return this.state[field]; }
 

@@ -16,15 +16,60 @@ The application provides a set of informative widgets for precise control of voi
 *   **Current note and deviation:** Determination of the played note and the intonation accuracy in cents (scale from -50 to +50).
 *   **Frequency (Hz):** Display of the exact value of the fundamental frequency.
 *   **Signal level (dBFS):** Volume meter with peak value indication (scale from -60 to 0 dB).
-*   **Independent mixer:** Precise volume controls for the фонограмма and the reference track.
+*   **Independent mixer:** Precise volume controls for the backing track and the reference track.
 *   **Hotkeys:** Support for hotkeys for quick interface control.
+*   **Offline PWA:** Installable and fully usable without a network connection.
 
 ## Technical details
 
-*   **Architecture:** A single-page client application based on pure Vanilla JavaScript (HTML/CSS/JS) without the use of heavy frameworks.
-* **Audio processing:** Based on the **Web Audio API**. It uses fast Fourier transform (FFT) algorithms for spectral analysis and advanced autocorrelation techniques for pitch detection with minimal delay.
-* **Privacy:** All audio routing, analysis, and visualization takes place locally on the user's device. Audio data is not sent to the server.
-* **UI/UX:** Responsive design using Manrope typography and Font Awesome iconography. Support for customizing the displayed indicators.
+*   **Architecture:** A single-page client application based on pure Vanilla JavaScript (HTML/CSS/JS) without the use of heavy frameworks. The code is split into native ES modules; all mutable state lives in documented stores (`state.js`) instead of scattered globals.
+*   **Audio processing:** Based on the **Web Audio API**. Live pitch detection (NSDF) runs in an **AudioWorklet** on the audio thread with a fixed 512-sample hop, so the detector cadence is independent of the display refresh rate. The reference track is analysed in a **Web Worker**; both paths keep an `AnalyserNode` / main-thread fallback for older browsers.
+*   **Rendering:** The pitch chart and spectrum are redrawn each frame; the static track peaks are rendered once into an offscreen canvas and blitted, which removes thousands of `fillRect` calls per frame.
+*   **Measurement-grade microphone capture:** `noiseSuppression` and `autoGainControl` are disabled because they reshape the spectrum and the absolute level the app measures; `echoCancellation` is kept on to remove playback bleed without colouring the voice.
+*   **Privacy:** All audio routing, analysis, and visualization takes place locally on the user's device. Audio data is not sent to the server.
+*   **UI/UX:** Responsive design using Manrope typography and Font Awesome iconography. Support for customizing the displayed indicators.
+
+## Running locally
+
+ES modules, the AudioWorklet and the service worker require an HTTP origin (opening `index.html` via `file://` will not work). Serve the folder with any static server:
+
+```bash
+python3 -m http.server 8000
+# or
+npm run serve
+```
+
+Then open <http://localhost:8000>. For the microphone and the service worker, `localhost` is treated as a secure context; on a network host use HTTPS.
+
+## Tests
+
+The pure functions (note names, frequency ↔ MIDI, time formatting, lyrics parser, NSDF detector, reference analysis) are covered by Node's built-in test runner and need no browser:
+
+```bash
+npm test
+```
+
+The app also runs a small browser self-test on every load and logs an error if the note table is broken.
+
+## Project layout
+
+```
+index.html                  single entry page
+sw.js                       offline cache (precache + runtime cache)
+static/script/
+  main.js                   boot, render loop, service-worker registration
+  state.js                  S / ui / audioState / renderCache stores
+  audio.js                  Web Audio graph, transport, mic, reference loader
+  render.js                 canvas rendering and offscreen peak cache
+  ui.js                     settings-backed UI state
+  events.js, hotkeys.js     interaction wiring
+  dsp/pitch.js              NSDF detector (pure, shared)
+  dsp/analyze.js             reference pitch track (generator, shared)
+  lyrics-parser.js           pure lyrics markup parser
+static/worklet/pitch-processor.js   audio-thread pitch detector
+static/worker/analyze-ref-worker.js  reference analysis worker
+tests/pure.test.js          Node test suite
+```
 
 ## Use cases
 

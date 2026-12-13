@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1114">
     <meta name="description"
         content="VocNotes — browser-based vocal analysis: pitch tracking, spectrum analyzer and vocal range detection.">
     <title>VocNotes</title>
@@ -19,7 +20,7 @@
     <script>
         try {
             var s = JSON.parse(localStorage.getItem('app_settings') || '{}');
-            document.documentElement.setAttribute('data-theme', s.theme === 'light' ? 'light' : 'dark');
+            document.documentElement.setAttribute('data-theme', s['data-theme'] === 'light' ? 'light' : 'dark');
         }
         catch (e) {document.documentElement.setAttribute('data-theme', 'dark');}
     </script>
@@ -213,12 +214,6 @@
     </footer>
 </body>
 
-<script src="static/script/playlist.js"></script>
-<script src="static/script/helpers.js"></script>
-<script src="static/script/common.js"></script>
-<script src="static/script/settings.js"></script>
-<script src="static/script/app.js"></script>
-<script src="static/script/events.js"></script>
-<script src="static/script/hotkeys.js"></script>
+<script type="module" src="static/script/main.js"></script>
 
 </html>

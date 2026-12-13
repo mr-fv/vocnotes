@@ -1,0 +1,11 @@
+{
+  "name": "vocnotes",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-based vocal analysis: pitch tracking, spectrum analyzer and vocal range detection.",
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 8000"
+  }
+}
