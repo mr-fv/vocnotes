@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="VocNotes — browser-based vocal analysis: pitch tracking, spectrum analyzer and vocal range detection.">
+    <meta name="description"
+        content="VocNotes — browser-based vocal analysis: pitch tracking, spectrum analyzer and vocal range detection.">
     <title>VocNotes</title>
     <link rel="apple-touch-icon" sizes="180x180" href="static/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="static/favicon/favicon-32x32.png">
@@ -20,7 +21,7 @@
             var s = JSON.parse(localStorage.getItem('app_settings') || '{}');
             document.documentElement.setAttribute('data-theme', s.theme === 'light' ? 'light' : 'dark');
         }
-        catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+        catch (e) {document.documentElement.setAttribute('data-theme', 'dark');}
     </script>
 </head>
 
@@ -111,6 +112,7 @@
             <label><input type="checkbox" checked data-ind="indHz"> Frequency, Hz</label>
             <label><input type="checkbox" checked data-ind="indDb"> Level, dBFS</label>
             <label><input type="checkbox" checked data-ind="indRange"> Vocal range</label>
+            <label><input type="checkbox" checked data-ind="indCharts">Charts panel</label>
             <label><input type="checkbox" checked data-ind="specPanel"> Microphone spectrum</label>
         </div>
         <div class="m-sec">
@@ -131,7 +133,7 @@
 
     <main>
         <section class="stage">
-            <div class="chart-wrap panel">
+            <div class="chart-wrap panel" id="indCharts">
                 <canvas id="chart"></canvas>
                 <div class="legend">
                     <span class="chip" id="lgMusic"><i></i>MUS</span>

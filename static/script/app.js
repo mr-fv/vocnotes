@@ -1,6 +1,6 @@
 'use strict';
 
-const CURRENT_VERSION = 3.7;
+const CURRENT_VERSION = 3.71;
 
 const fontFamily = 'Manrope';
 
@@ -1068,7 +1068,7 @@ const settings = new SettingsManager();
 applyTheme(settings.get('data-theme'));
 toggleLyrics(settings.get('lyricsOpen'));
 
-const inds = ['indNote', 'indHz', 'indDb', 'indRange', 'specPanel'];
+const inds = ['indNote', 'indHz', 'indDb', 'indRange', 'specPanel', 'indCharts'];
 for (const ind of inds) { toggleInd(ind, settings.get(ind)); }
 
 const trks = ['music', 'ref', 'mic'];
